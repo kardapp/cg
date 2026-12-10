@@ -931,6 +931,16 @@ class ReadHandler(BaseHandler):
             filter_functions=[BedVersionFilter.BY_SHORT_NAME],
         ).first()
 
+    def get_bed_version_by_short_name_and_genome_version(
+        self, short_name: str, genome_version: str
+    ) -> BedVersion | None:
+        """Return the bed version with the short name for the genome version, e.g. hg38."""
+        return (
+            self._get_query(table=BedVersion)
+            .filter_by(shortname=short_name, genome_version=genome_version)
+            .first()
+        )
+
     def get_bed_version_by_short_name_strict(self, short_name: str) -> BedVersion:
         """
         Return bed version with short name.

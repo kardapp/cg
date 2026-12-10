@@ -63,11 +63,18 @@ class RarediseaseSampleSheetHeaders(StrEnum):
 
 
 class RarediseaseParameters(WorkflowParameters):
-    """Model for Raredisease parameters."""
+    """Case-specific parameters for nf-core/raredisease 3.x on GRCh38.
 
-    target_bed_file: str
+    The other parameters (references, save_all_mapped_as_cram and so on) come from
+    the params file in cg.yaml (raredisease.params).
+    """
+
     analysis_type: str
-    save_mapped_as_cram: bool
+    sample_id_map: Path
+    skip_tools: str
+    target_bed: Path
     vcfanno_extra_resources: str
     vep_filters_scout_fmt: str
-    sample_id_map: Path
+    verifybamid_svd_bed: Path
+    verifybamid_svd_mu: Path
+    verifybamid_svd_ud: Path

@@ -272,8 +272,30 @@ class NalloConfig(CommonAppConfig):
     tower_workflow: str
 
 
+class VerifybamidSvdFiles(BaseModel):
+    """SVD reference files for VerifyBamID2 (same model as upstream cg 86)."""
+
+    bed: Path
+    mu: Path
+    ud: Path
+
+
+class VerifybamidSvdFilesSet(BaseModel):
+    wes: VerifybamidSvdFiles
+    wgs: VerifybamidSvdFiles
+
+
 class RarediseaseConfig(CommonAppConfig):
+    """Raredisease settings.
+
+    references_directory, default_target_bed and verifybamid_svd are needed for
+    nf-core/raredisease 3.x on GRCh38 (GMCK branch). Field names follow upstream cg 86.
+    """
+
     binary_path: str | None = None
+    default_target_bed: str | None = None
+    references_directory: Path | None = None
+    verifybamid_svd: VerifybamidSvdFilesSet | None = None
     compute_env: str
     conda_binary: str | None = None
     conda_env: str

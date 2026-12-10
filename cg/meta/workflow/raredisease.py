@@ -28,9 +28,10 @@ from cg.constants.scout import RAREDISEASE_CASE_TAGS, ScoutExportFileName
 from cg.constants.sequencing import SeqLibraryPrepCategory
 from cg.constants.subject import PlinkPhenotypeStatus, PlinkSex
 from cg.constants.tb import AnalysisType
+from cg.exc import CgDataError
 from cg.meta.workflow.nf_analysis import NfAnalysisAPI
 from cg.models.analysis import NextflowAnalysis
-from cg.models.cg_config import CGConfig
+from cg.models.cg_config import CGConfig, VerifybamidSvdFiles
 from cg.models.deliverables.metric_deliverables import MetricsBase, MultiqcDataJson
 from cg.models.raredisease.raredisease import (
     RarediseaseParameters,
@@ -39,7 +40,7 @@ from cg.models.raredisease.raredisease import (
     RarediseaseSampleSheetHeaders,
 )
 from cg.resources import RAREDISEASE_BUNDLE_FILENAMES_PATH
-from cg.store.models import CaseSample, Sample
+from cg.store.models import BedVersion, CaseSample, Sample
 
 LOG = logging.getLogger(__name__)
 
@@ -70,6 +71,9 @@ class RarediseaseAnalysisAPI(NfAnalysisAPI):
         self.compute_env_base: str = config.raredisease.compute_env
         self.revision: str = config.raredisease.revision
         self.nextflow_binary_path: str = config.raredisease.binary_path
+        self.references_directory: Path | None = config.raredisease.references_directory
+        self.default_target_bed: str | None = config.raredisease.default_target_bed
+        self.verifybamid_svd = config.raredisease.verifybamid_svd
 
     @property
     def sample_sheet_headers(self) -> list[str]:
@@ -101,9 +105,11 @@ class RarediseaseAnalysisAPI(NfAnalysisAPI):
     def get_built_workflow_parameters(
         self, case_id: str, dry_run: bool = False
     ) -> RarediseaseParameters:
-        """Return parameters."""
+        """Return the case-specific parameters for nf-core/raredisease 3.x on GRCh38."""
+        self._check_grch38_settings()
         analysis_type: AnalysisType = self.get_data_analysis_type(case_id=case_id)
-        target_bed_file: str = self.get_target_bed_from_lims(case_id=case_id) or ""
+        target_bed: Path = self.get_target_bed_path(case_id=case_id)
+        verifybamid_files: VerifybamidSvdFiles = self.get_verifybamid_files(analysis_type)
         outdir = self.get_case_path(case_id=case_id)
         sample_id_map: Path = self.get_sample_name_mapping_csv_path(case=case_id)
         # Build the sample_id_map path
@@ -114,12 +120,60 @@ class RarediseaseAnalysisAPI(NfAnalysisAPI):
             input=self.get_sample_sheet_path(case_id=case_id),
             outdir=outdir,
             analysis_type=analysis_type,
-            target_bed_file=target_bed_file,
-            save_mapped_as_cram=True,
+            sample_id_map=sample_id_map,
+            # GermlineCNVCaller needs trained models per capture kit, which we do not have
+            skip_tools="germlinecnvcaller",
+            target_bed=target_bed,
             vcfanno_extra_resources=f"{outdir}/{ScoutExportFileName.MANAGED_VARIANTS}",
             vep_filters_scout_fmt=f"{outdir}/{ScoutExportFileName.PANELS}",
-            sample_id_map=sample_id_map,
+            verifybamid_svd_bed=verifybamid_files.bed,
+            verifybamid_svd_mu=verifybamid_files.mu,
+            verifybamid_svd_ud=verifybamid_files.ud,
         )
+
+    def _check_grch38_settings(self) -> None:
+        """Raise if cg.yaml lacks the raredisease settings for GRCh38."""
+        missing: list[str] = [
+            name
+            for name in ("references_directory", "default_target_bed", "verifybamid_svd")
+            if getattr(self, name) is None
+        ]
+        if missing:
+            raise CgDataError(f"cg.yaml raredisease lacks: {', '.join(missing)}")
+
+    def get_target_bed_path(self, case_id: str) -> Path:
+        """Return the target bed for the case's capture kit (hg38) in the references directory.
+
+        Uses default_target_bed when LIMS has no capture kit for the sample, as for WGS.
+        """
+        target_bed_shortname: str | None = self._get_capture_kit_from_lims(case_id)
+        if not target_bed_shortname:
+            return Path(self.references_directory, self.default_target_bed)
+        bed_version: BedVersion | None = (
+            self.status_db.get_bed_version_by_short_name_and_genome_version(
+                short_name=target_bed_shortname, genome_version=GenomeVersion.HG38
+            )
+        )
+        if not bed_version:
+            raise CgDataError(
+                f"Bed version {target_bed_shortname} for {GenomeVersion.HG38} does not exist"
+            )
+        return Path(self.references_directory, bed_version.filename)
+
+    def _get_capture_kit_from_lims(self, case_id: str) -> str | None:
+        """Return the capture kit short name that LIMS has for the case's first sample."""
+        sample: Sample = self.status_db.get_case_by_internal_id(internal_id=case_id).links[0].sample
+        if sample.from_sample:
+            sample = self.status_db.get_sample_by_internal_id(internal_id=sample.from_sample)
+        return self.lims_api.capture_kit(lims_id=sample.internal_id)
+
+    def get_verifybamid_files(self, analysis_type: str) -> VerifybamidSvdFiles:
+        """Return the VerifyBamID2 SVD files for WGS or WES."""
+        if analysis_type == AnalysisType.WGS:
+            return self.verifybamid_svd.wgs
+        if analysis_type == AnalysisType.WES:
+            return self.verifybamid_svd.wes
+        raise CgDataError(f"Analysis type {analysis_type}: only WGS and WES are supported")
 
     @staticmethod
     def get_phenotype_code(phenotype: str) -> int:
@@ -273,8 +327,8 @@ class RarediseaseAnalysisAPI(NfAnalysisAPI):
         return RAREDISEASE_CASE_TAGS
 
     def get_genome_build(self, case_id: str) -> GenomeVersion:
-        """Return reference genome for a raredisease case. Currently fixed for hg19."""
-        return GenomeVersion.HG19
+        """Return reference genome for a raredisease case: hg38 (GRCh38) on the GMCK branch."""
+        return GenomeVersion.HG38
 
     def parse_analysis(self, qc_metrics_raw: list[MetricsBase], **kwargs) -> NextflowAnalysis:
         """Parse Nextflow output analysis files and return an analysis model."""

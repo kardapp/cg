@@ -2190,6 +2190,12 @@ def context_config(
             "workflow_bin_path": Path("workflow", "path").as_posix(),
             "profile": "myprofile",
             "references": Path("path", "to", "references").as_posix(),
+            "references_directory": Path("path", "to", "references").as_posix(),
+            "default_target_bed": "default_hg38.bed",
+            "verifybamid_svd": {
+                "wes": {"bed": "wes.bed", "mu": "wes.mu", "ud": "wes.UD"},
+                "wgs": {"bed": "wgs.bed", "mu": "wgs.mu", "ud": "wgs.UD"},
+            },
             "repository": "https://some_url",
             "revision": "2.2.0",
             "root": str(raredisease_dir),
@@ -3019,9 +3025,12 @@ def raredisease_parameters_default(
     return RarediseaseParameters(
         input=raredisease_sample_sheet_path,
         outdir=Path(raredisease_dir, raredisease_case_id),
-        target_bed_file=bed_version_file_name,
+        target_bed=Path("path", "to", "references", "default_hg38.bed"),
         analysis_type=AnalysisType.WES,
-        save_mapped_as_cram=True,
+        skip_tools="germlinecnvcaller",
+        verifybamid_svd_bed=Path("wes.bed"),
+        verifybamid_svd_mu=Path("wes.mu"),
+        verifybamid_svd_ud=Path("wes.UD"),
         sample_id_map=raredisease_sample_id_map,
         vcfanno_extra_resources=str(
             Path(raredisease_dir, raredisease_case_id + ScoutExportFileName.MANAGED_VARIANTS)
@@ -3127,6 +3136,8 @@ def raredisease_context(
 
     mocker.patch.object(RarediseaseAnalysisAPI, "get_target_bed_from_lims")
     RarediseaseAnalysisAPI.get_target_bed_from_lims.return_value = "some_target_bed_file"
+    # GIVEN no capture kit in LIMS, so the default hg38 target bed is used
+    mocker.patch.object(RarediseaseAnalysisAPI, "_get_capture_kit_from_lims", return_value=None)
 
     return cg_context
 
