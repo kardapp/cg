@@ -2,7 +2,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 from typing_extensions import Literal
 
 from cg.apps.crunchy import CrunchyAPI
@@ -125,9 +125,31 @@ class ClientConfig(BaseModel):
 
 
 class TrailblazerConfig(BaseModel):
-    service_account: str
-    service_account_auth_file: str
+    """Trailblazer host and how cg gets a token for it.
+
+    Either a Google service account (service_account and service_account_auth_file), or
+    an OIDC client with client credentials (token_url, client_id and client_secret), for
+    example a Keycloak client. The OIDC client is used when token_url is set.
+    """
+
     host: str
+    service_account: str | None = None
+    service_account_auth_file: str | None = None
+    token_url: str | None = None
+    client_id: str | None = None
+    client_secret: str | None = None
+
+    @model_validator(mode="after")
+    def check_credentials(self) -> "TrailblazerConfig":
+        if self.token_url:
+            if not (self.client_id and self.client_secret):
+                raise ValueError("token_url requires client_id and client_secret")
+        elif not (self.service_account and self.service_account_auth_file):
+            raise ValueError(
+                "Set service_account and service_account_auth_file, "
+                "or token_url, client_id and client_secret"
+            )
+        return self
 
 
 class StatinaConfig(BaseModel):
