@@ -83,6 +83,10 @@ class SlurmConfig(BaseModel):
     number_tasks: int | None = None
     conda_env: str | None = None
     qos: SlurmQos = SlurmQos.LOW
+    # Nextflow head job (GMCK branch, raredisease): partition and nodes to exclude,
+    # e.g. "head" and "node01,node04". Not set = Slurm's default partition.
+    partition: str | None = None
+    exclude: str | None = None
 
 
 class Encryption(BaseModel):
@@ -296,9 +300,13 @@ class RarediseaseConfig(CommonAppConfig):
     default_target_bed: str | None = None
     references_directory: Path | None = None
     verifybamid_svd: VerifybamidSvdFilesSet | None = None
+    # Environment variables for the Nextflow head job (GMCK branch), for example
+    # NXF_VER, NXF_OFFLINE, NXF_PLUGINS_DIR, NXF_HOME or https_proxy.
+    nextflow_env: dict[str, str] = {}
     compute_env: str
     conda_binary: str | None = None
-    conda_env: str
+    # Not set = run Nextflow without activating a conda environment (GMCK branch)
+    conda_env: str | None = None
     platform: str
     params: str
     config: str

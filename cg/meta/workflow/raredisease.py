@@ -71,6 +71,9 @@ class RarediseaseAnalysisAPI(NfAnalysisAPI):
         self.compute_env_base: str = config.raredisease.compute_env
         self.revision: str = config.raredisease.revision
         self.nextflow_binary_path: str = config.raredisease.binary_path
+        self.nextflow_env: dict[str, str] = config.raredisease.nextflow_env
+        self.head_job_partition: str | None = config.raredisease.slurm.partition
+        self.head_job_exclude: str | None = config.raredisease.slurm.exclude
         self.references_directory: Path | None = config.raredisease.references_directory
         self.default_target_bed: str | None = config.raredisease.default_target_bed
         self.verifybamid_svd = config.raredisease.verifybamid_svd

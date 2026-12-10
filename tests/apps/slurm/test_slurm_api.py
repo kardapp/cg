@@ -42,6 +42,27 @@ def test_generate_sbatch_header_with_optional_headers(sbatch_parameters: Sbatch)
     assert "#SBATCH --dependency=afterok:42" in sbatch_header
 
 
+def test_generate_sbatch_header_with_partition(sbatch_parameters: Sbatch):
+    # GIVEN a Sbatch object with a partition
+    sbatch_parameters.partition = "head"
+
+    # WHEN building a sbatch header
+    sbatch_header: str = SlurmAPI.generate_sbatch_header(sbatch_parameters)
+
+    # THEN the partition header is included
+    assert "#SBATCH --partition=head\n" in sbatch_header
+
+
+def test_generate_sbatch_header_without_partition(sbatch_parameters: Sbatch):
+    # GIVEN a Sbatch object without a partition
+
+    # WHEN building a sbatch header
+    sbatch_header: str = SlurmAPI.generate_sbatch_header(sbatch_parameters)
+
+    # THEN no partition header is included
+    assert "--partition" not in sbatch_header
+
+
 def test_generate_sbatch_header_without_optional_headers(sbatch_parameters: Sbatch):
     # GIVEN a Sbatch object with empty exclude and dependency
     sbatch_parameters.exclude = None

@@ -47,8 +47,11 @@ class SlurmAPI:
     @staticmethod
     def generate_sbatch_header(sbatch_parameters: Sbatch) -> str:
         header_params: dict[str, Any] = sbatch_parameters.model_dump()
+        partition: str | None = (
+            f"--partition={sbatch_parameters.partition}" if sbatch_parameters.partition else None
+        )
         optional_headers: str = _generate_optional_headers(
-            [sbatch_parameters.exclude, sbatch_parameters.dependency]
+            [partition, sbatch_parameters.exclude, sbatch_parameters.dependency]
         )
 
         return SBATCH_HEADER_TEMPLATE.format(**header_params, optional_headers=optional_headers)

@@ -73,6 +73,9 @@ class NfAnalysisAPI(AnalysisAPI):
         self.compute_env_base: str | None = None
         self.revision: str | None = None
         self.nextflow_binary_path: str | None = None
+        self.nextflow_env: dict[str, str] = {}
+        self.head_job_partition: str | None = None
+        self.head_job_exclude: str | None = None
 
     @property
     def root(self) -> str:
@@ -446,7 +449,7 @@ class NfAnalysisAPI(AnalysisAPI):
             command_args=command_args.dict(),
         )
         self.process.export_variables(
-            export=NextflowHandler.get_variables_to_export(),
+            export=NextflowHandler.get_variables_to_export(extra=self.nextflow_env),
         )
         command: str = self.process.get_command(parameters=parameters)
         LOG.info(f"{command}")
@@ -458,6 +461,8 @@ class NfAnalysisAPI(AnalysisAPI):
             qos=self.get_slurm_qos_for_case(case_id=case_id),
             commands=command,
             dry_run=dry_run,
+            partition=self.head_job_partition,
+            exclude=self.head_job_exclude,
         )
         LOG.info(f"Nextflow head job running as job: {sbatch_number}")
 

@@ -1,5 +1,6 @@
 """Module to handle NF executors."""
 
+import shlex
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable
@@ -107,9 +108,13 @@ class NextflowHandler(NfBaseHandler):
     """
 
     @staticmethod
-    def get_variables_to_export() -> dict[str, str]:
-        """Dictionary with required environment variables to be exported."""
-        return {NXF_JVM_ARGS_ENV: f"'{JAVA_MEMORY_HEADJOB}'"}
+    def get_variables_to_export(extra: dict[str, str] | None = None) -> dict[str, str]:
+        """Dictionary with required environment variables to be exported, plus extra
+        variables from the config. Extra values are shell-quoted."""
+        variables: dict[str, str] = {NXF_JVM_ARGS_ENV: f"'{JAVA_MEMORY_HEADJOB}'"}
+        for name, value in (extra or {}).items():
+            variables[name] = shlex.quote(value)
+        return variables
 
     @classmethod
     def get_nextflow_run_parameters(
@@ -154,6 +159,8 @@ class NextflowHandler(NfBaseHandler):
         memory: int = SlurmHeadJobDefaults.MEMORY,
         number_tasks: int = SlurmHeadJobDefaults.NUMBER_TASKS,
         dry_run: bool = False,
+        partition: str | None = None,
+        exclude: str | None = None,
     ) -> int:
         """Executes Nextflow head job command."""
 
@@ -169,6 +176,8 @@ class NextflowHandler(NfBaseHandler):
             memory=memory,
             number_tasks=number_tasks,
             quality_of_service=qos,
+            partition=partition,
+            exclude=f"--exclude={exclude}" if exclude else None,
         )
 
         sbatch_content: str = slurm_api.generate_sbatch_content(sbatch_parameters=sbatch_parameters)

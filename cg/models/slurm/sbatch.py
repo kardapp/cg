@@ -16,6 +16,7 @@ class Sbatch(BaseModel):
     commands: str
     error: str | None = None
     exclude: str | None = None
+    partition: str | None = None
     number_tasks: int | None = None
     memory: int | None = None
     dependency: str | None = None
