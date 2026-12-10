@@ -1,9 +1,10 @@
 """Trailblazer API for cg."""
 
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
+import requests
 from google.auth.transport.requests import Request
 from google.oauth2.service_account import IDTokenCredentials
 
@@ -19,6 +20,10 @@ from cg.io.controller import APIRequest, ReadStream
 
 LOG = logging.getLogger(__name__)
 
+# Fetch a new client credentials token this long before the old one expires
+TOKEN_EXPIRY_MARGIN = timedelta(seconds=30)
+TOKEN_REQUEST_TIMEOUT_SECONDS = 30
+
 
 class TrailblazerAPI:
     """Interface to Trailblazer for `cg`."""
@@ -31,10 +36,17 @@ class TrailblazerAPI:
     ]
 
     def __init__(self, config: dict):
-        self.service_account = config["trailblazer"]["service_account"]
-        self.service_account_auth_file = config["trailblazer"]["service_account_auth_file"]
-        self.host = config["trailblazer"]["host"]
+        trailblazer_config: dict = config["trailblazer"]
+        self.service_account = trailblazer_config.get("service_account")
+        self.service_account_auth_file = trailblazer_config.get("service_account_auth_file")
+        self.host = trailblazer_config["host"]
+        # OIDC client credentials (e.g. Keycloak), used instead of Google when token_url is set
+        self.token_url: str | None = trailblazer_config.get("token_url")
+        self.client_id: str | None = trailblazer_config.get("client_id")
+        self.client_secret: str | None = trailblazer_config.get("client_secret")
         self._credentials: IDTokenCredentials | None = None
+        self._access_token: str | None = None
+        self._access_token_expiry: datetime | None = None
 
     def _are_credentials_expired(self) -> bool:
         """Return True when there are no cached credentials or the token has expired."""
@@ -73,9 +85,44 @@ class TrailblazerAPI:
             LOG.debug("Token refreshed without expiry timestamp")
         return self._credentials
 
+    def _get_client_credentials_token(self) -> str:
+        """Return an access token from the OIDC token endpoint, cached until it nearly expires."""
+        now = datetime.now(tz=timezone.utc)
+        if self._access_token and self._access_token_expiry and now < self._access_token_expiry:
+            return self._access_token
+
+        LOG.debug(f"Fetching a client credentials token from {self.token_url}")
+        try:
+            response = requests.post(
+                self.token_url,
+                data={"grant_type": "client_credentials"},
+                auth=(self.client_id, self.client_secret),
+                timeout=TOKEN_REQUEST_TIMEOUT_SECONDS,
+            )
+        except requests.RequestException as error:
+            raise TrailblazerAPIHTTPError(
+                f"Could not get a token from {self.token_url}: {error}"
+            ) from error
+        if not response.ok:
+            raise TrailblazerAPIHTTPError(
+                f"Token request to {self.token_url} failed with status code {response.status_code}"
+            )
+        token_response: dict = response.json()
+        self._access_token = token_response["access_token"]
+        expires_in = int(token_response.get("expires_in", 60))
+        self._access_token_expiry = now + timedelta(seconds=expires_in) - TOKEN_EXPIRY_MARGIN
+        return self._access_token
+
     @property
     def auth_header(self) -> dict:
-        """Get authorization header with cached token to prevent Google rate limiting."""
+        """Get authorization header with a cached token.
+
+        With token_url set, the token comes from the OIDC client (client credentials).
+        Otherwise it is a Google ID token, cached to prevent Google rate limiting.
+        """
+        if self.token_url:
+            return {"Authorization": f"Bearer {self._get_client_credentials_token()}"}
+
         if not self._credentials or self._are_credentials_expired():
             self._refresh_credentials()
 
@@ -85,11 +132,11 @@ class TrailblazerAPI:
         self, command: str, request_body: dict, method: str = APIMethods.POST
     ) -> Any:
         url = f"{self.host}/{command}"
-        LOG.debug(f"REQUEST HEADER {self.auth_header}")
+        headers: dict = self.auth_header
         LOG.debug(f"{method}: URL={url}; JSON={request_body}")
 
         response = APIRequest.api_request_from_content(
-            api_method=method, url=url, headers=self.auth_header, json=request_body
+            api_method=method, url=url, headers=headers, json=request_body
         )
 
         LOG.debug(f"RESPONSE STATUS CODE {response.status_code}")
