@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from cg.io.yaml import read_yaml
+from cg.meta.workflow.raredisease import RarediseaseAnalysisAPI
 from cg.resources import RAREDISEASE_BUNDLE_FILENAMES_PATH
 
 CASE_ID = "hg002"
@@ -37,10 +38,36 @@ def test_bundle_filenames_match_pipeline_output(pipeline_files: set[str]):
 
     # WHEN filling in the ids of the HG002 run
     paths: list[str] = [
-        path.replace("CASEID", CASE_ID).replace("SAMPLEID", SAMPLE_ID)
+        path.replace("CASEID", CASE_ID)
+        .replace("SAMPLEID", SAMPLE_ID)
+        .replace("SAMPLENAME", SAMPLE_ID)
         for path in templates
         if not path.startswith(NOT_IN_SINGLE_SAMPLE_RUN) and "_upd_" not in path
     ]
 
     # THEN the pipeline wrote every file
     assert [path for path in paths if path not in pipeline_files] == []
+
+
+def test_cytosure_file_is_named_after_the_customer_sample_name():
+    # GIVEN the cytosure file in the result files that cg stores for raredisease
+    template: dict = next(
+        file
+        for file in read_yaml(RAREDISEASE_BUNDLE_FILENAMES_PATH)
+        if file["tag"] == "vcf2cytosure"
+    )
+
+    # WHEN filling in a sample whose customer name differs from its internal id
+    file = RarediseaseAnalysisAPI.get_formatted_file_deliverable(
+        file_template=template,
+        case_id="case",
+        sample_id="ACC123",
+        sample_name="customer-name",
+        case_path="/case",
+    )
+
+    # THEN the path has the customer name, as the pipeline names the file from sample_id_map
+    assert file.path == "/case/vcf2cytosure/customer-name.cgh"
+
+    # THEN the file still belongs to the internal id
+    assert file.id == "ACC123"
