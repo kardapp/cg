@@ -8,6 +8,7 @@ from pytest_mock import MockerFixture
 from cg.apps.lims.api import LimsAPI
 from cg.constants.constants import BedVersionGenomeVersion, Workflow
 from cg.constants.sequencing import SeqLibraryPrepCategory
+from cg.exc import CgDataError
 from cg.models.cg_config import GCNVCallerFiles, VerifybamidSvdFiles, VerifybamidSvdFilesSet
 from cg.services.analysis_starter.configurator.file_creators.nextflow.params_file import (
     raredisease_params_file_creator,
@@ -495,3 +496,51 @@ def test_nextflow_params_file_creator(
 
     # THEN the file should have been written with the expected content
     write_yaml_mock.assert_called_once_with(file_path=file_path, content=expected_content)
+
+
+@pytest.fixture
+def params_file_creator_without_lims(
+    gcnvcaller_files: dict[str, GCNVCallerFiles], verifybamid_files_set: VerifybamidSvdFilesSet
+) -> RarediseaseParamsFileCreator:
+    """Return a params file creator for a site without LIMS."""
+    return RarediseaseParamsFileCreator(
+        default_target_bed="default.bed",
+        gcnvcaller_files=gcnvcaller_files,
+        verifybamid_files_set=verifybamid_files_set,
+        store=create_autospec(Store),
+        references_directory=Path("/some/full/path/"),
+        lims=create_autospec(LimsAPI, enabled=False),
+        params="Path_to_file.yaml",
+    )
+
+
+def test_raredisease_target_bed_of_wgs_case_without_lims(
+    params_file_creator_without_lims: RarediseaseParamsFileCreator,
+):
+    # GIVEN a WGS case
+    sample = create_autospec(Sample, prep_category=SeqLibraryPrepCategory.WHOLE_GENOME_SEQUENCING)
+    case = create_autospec(Case, samples=[sample])
+    params_file_creator_without_lims.store.get_case_by_internal_id_strict.return_value = case
+
+    # WHEN getting the target bed
+    target_bed: str = params_file_creator_without_lims._get_target_bed("case_id")
+
+    # THEN it is the default one
+    assert target_bed == "default.bed"
+
+    # THEN LIMS was not asked
+    params_file_creator_without_lims.lims.capture_kit.assert_not_called()
+
+
+def test_raredisease_target_bed_of_wes_case_without_lims(
+    params_file_creator_without_lims: RarediseaseParamsFileCreator,
+):
+    # GIVEN a WES case
+    sample = create_autospec(Sample, prep_category=SeqLibraryPrepCategory.WHOLE_EXOME_SEQUENCING)
+    case = create_autospec(Case, samples=[sample])
+    params_file_creator_without_lims.store.get_case_by_internal_id_strict.return_value = case
+
+    # WHEN getting the target bed
+    # THEN it fails instead of using a bed that may be for another capture kit
+    with pytest.raises(CgDataError):
+        params_file_creator_without_lims._get_target_bed("case_id")

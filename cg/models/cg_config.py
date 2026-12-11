@@ -201,6 +201,8 @@ class FluffyConfig(CommonAppConfig):
 
 
 class LimsConfig(BaseModel):
+    # False for a site without LIMS (GMCK branch)
+    enabled: bool = True
     host: str
     username: str
     password: str

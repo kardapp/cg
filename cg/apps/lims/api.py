@@ -48,8 +48,11 @@ LOG = logging.getLogger(__name__)
 class LimsAPI(Lims, OrderHandler):
     """API to communicate with LIMS"""
 
+    enabled: bool = True
+
     def __init__(self, config):
         lconf = config["lims"]
+        self.enabled = lconf.get("enabled", True)
         super(LimsAPI, self).__init__(lconf["host"], lconf["username"], lconf["password"])
 
     @property
@@ -57,8 +60,11 @@ class LimsAPI(Lims, OrderHandler):
         return self.get_researchers(username=self.username)[0]
 
     def sample(self, lims_id: str) -> dict[str, Any]:
-        """Return sample by ID from the LIMS database."""
+        """Return sample by ID from the LIMS database, or nothing if LIMS is disabled."""
         lims_sample = {}
+        if not self.enabled:
+            LOG.info(f"LIMS is disabled, no LIMS data for sample {lims_id}")
+            return lims_sample
         try:
             sample = Sample(self, id=lims_id)
             lims_sample: dict[str, Any] = self._export_sample(sample)

@@ -272,3 +272,19 @@ def test_get_input_amount_lost_connection_to_lims(minimal_lims_api: LimsAPI, moc
 
     # THEN the input amount is None but no error is raised
     assert input_amount is None
+
+
+def test_sample_when_lims_is_disabled(config_for_lims_api: dict, mocker: MockerFixture):
+    # GIVEN a LimsAPI for a site without LIMS
+    config_for_lims_api["lims"]["enabled"] = False
+    lims_api = LimsAPI(config=config_for_lims_api)
+    get = mocker.patch.object(Lims, "get")
+
+    # WHEN fetching a sample
+    sample: dict = lims_api.sample("ACC123")
+
+    # THEN there is no LIMS data for it
+    assert sample == {}
+
+    # THEN LIMS was not called
+    get.assert_not_called()

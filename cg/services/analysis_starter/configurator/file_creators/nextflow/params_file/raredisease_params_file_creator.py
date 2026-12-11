@@ -122,10 +122,15 @@ class RarediseaseParamsFileCreator(ParamsFileCreator):
         """
         Get target bed filename from LIMS. Return the default bed when none was found in LIMS.
         Raises:
-            CgDataError: if the bed target capture version is not found in StatusDB.
+            CgDataError: if the bed target capture version is not found in StatusDB, or if LIMS
+            is disabled and the case is not WGS. WGS has no capture kit.
         """
         case: Case = self.store.get_case_by_internal_id_strict(internal_id=case_id)
         sample: Sample = case.samples[0]
+        if not self.lims.enabled:
+            if sample.prep_category == SeqLibraryPrepCategory.WHOLE_GENOME_SEQUENCING:
+                return self.default_target_bed
+            raise CgDataError(f"LIMS is disabled, so the capture kit of {case_id} is unknown")
         target_bed_shortname: str | None = self.lims.capture_kit(
             sample.from_sample or sample.internal_id
         )
