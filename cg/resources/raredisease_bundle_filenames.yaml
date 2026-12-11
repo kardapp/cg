@@ -1,11 +1,15 @@
+# Result files of nf-core/raredisease 3.0.0 on GRCh38 (GMCK branch), checked against a WGS run
+# of HG002. Hermes drops optional files that do not exist without an error, so a wrong path here
+# means a result that is missing in Housekeeper and Scout. The UPD images are only made for trios
+# and are not checked against a run. Tags have to exist in Hermes 6.1.3.
 - format: cram
   id: SAMPLEID
-  path: PATHTOCASE/alignment/SAMPLEID_sort_md.cram
+  path: PATHTOCASE/alignment/SAMPLEID_sorted_md.cram
   step: alignment
   tag: alignment_markduplicates
 - format: cram
   id: SAMPLEID
-  path: PATHTOCASE/alignment/SAMPLEID_sort_md.cram.crai
+  path: PATHTOCASE/alignment/SAMPLEID_sorted_md.cram.crai
   step: alignment
   tag: alignment_markduplicates_index
 - format: bam
@@ -23,129 +27,124 @@
   path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov.bw
   step: tiddit_coverage
   tag: tiddit_coverage
-- format: meta
-  id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID.d4
-  step: qc_bam
-  tag: d4tools_d4
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_1.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr1.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_2.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr2.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_3.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr3.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_4.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr4.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_5.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr5.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_6.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr6.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_7.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr7.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_8.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr8.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_9.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr9.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_10.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr10.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_11.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr11.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_12.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr12.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_13.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr13.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_14.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr14.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_15.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr15.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_16.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr16.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_17.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr17.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_18.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr18.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_19.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr19.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_20.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr20.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_21.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr21.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_22.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chr22.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_X.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chrX.png
   step: chromograph_cov
   tag: tcov
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/qc_bam/SAMPLEID_chromographcov/SAMPLEID_tidditcov_Y.png
+  path: PATHTOCASE/qc_bam/SAMPLEID_tidditcov_chrY.png
   step: chromograph_cov
   tag: tcov
 - format: meta
@@ -155,14 +154,9 @@
   tag: tsv
 - format: json
   id: CASEID
-  path: PATHTOCASE/smncopynumbercaller/out/CASEID.json
+  path: PATHTOCASE/smncopynumbercaller/out/CASEID_smncopynumbercaller.json
   step: smncopynumbercaller
   tag: json
-- format: meta
-  id: CASEID
-  path: /home/proj/production/workflows/raredisease/references/references_2.0.1_mtp_1/grch37_expansionhunter_variant_catalog_-5.0.0-.json
-  step: expansionhunter
-  tag: variant_catalog
 - format: vcf
   id: CASEID
   path: PATHTOCASE/repeat_expansions/CASEID_repeat_expansion_stranger.vcf.gz
@@ -225,22 +219,22 @@
   tag: call_mobile_elements_index
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_annotated_clinical.vcf.gz
+  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_pli_clinical.vcf.gz
   step: annotate_mobile_elements
   tag: clinical
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_annotated_clinical.vcf.gz.tbi
+  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_pli_clinical.vcf.gz.tbi
   step: annotate_mobile_elements
   tag: clinical_index
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_annotated_research.vcf.gz
+  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_pli_research.vcf.gz
   step: annotate_mobile_elements
   tag: research
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_annotated_research.vcf.gz.tbi
+  path: PATHTOCASE/annotate_mobile_elements/CASEID_me_pli_research.vcf.gz.tbi
   step: annotate_mobile_elements
   tag: research_index
 - format: vcf
@@ -265,12 +259,12 @@
   tag: call_snv_mt_index
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/call_sv/genome/CASEID_sv.vcf.gz
+  path: PATHTOCASE/call_sv/CASEID_sv.vcf.gz
   step: call_sv
   tag: call_sv
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/call_sv/genome/CASEID_sv.vcf.gz.tbi
+  path: PATHTOCASE/call_sv/CASEID_sv.vcf.gz.tbi
   step: call_sv
   tag: call_sv_index
 - format: vcf
@@ -285,24 +279,9 @@
   tag: call_sv_mt_index
 - format: meta
   id: SAMPLEID
-  path: PATHTOCASE/call_sv/mitochondria/SAMPLEID_mitochondria_deletions.txt
+  path: PATHTOCASE/call_sv/SAMPLEID_mitochondria_deletions.txt
   step: call_sv_mt
   tag: call_sv_mt_del
-- format: csv
-  id: SAMPLEID
-  path: PATHTOCASE/call_sv/mitochondria/eKLIPse_SAMPLEID_deletions.csv
-  step: call_sv_mt
-  tag: eklipse_del
-- format: png
-  id: SAMPLEID
-  path: PATHTOCASE/call_sv/mitochondria/eKLIPse_SAMPLEID.png
-  step: call_sv_mt
-  tag: eklipse_png
-- format: csv
-  id: SAMPLEID
-  path: PATHTOCASE/call_sv/mitochondria/eKLIPse_SAMPLEID_genes.csv
-  step: call_sv_mt
-  tag: eklipse_genes
 - format: vcf
   id: CASEID
   path: PATHTOCASE/annotate_sv/CASEID_svdbquery_vep.vcf.gz
@@ -405,392 +384,387 @@
   tag: rhocallviz
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/annotate_snv/genome/CASEID_rohann_vcfanno_filter_cadd_vep.vcf.gz
+  path: PATHTOCASE/annotate_snv/genome/CASEID_rhocall_filter_cadd_vep.vcf.gz
   step: annotate_snv
   tag: annotate_snv
 - format: vcf
   id: CASEID
-  path: PATHTOCASE/annotate_snv/genome/CASEID_rohann_vcfanno_filter_cadd_vep.vcf.gz.tbi
+  path: PATHTOCASE/annotate_snv/genome/CASEID_rhocall_filter_cadd_vep.vcf.gz.tbi
   step: annotate_snv
   tag: annotate_snv_index
-- format: meta
-  id: CASEID
-  path: PATHTOCASE/annotate_snv/mitochondria/CASEID_mitochondria_hmtnote_vcfanno_cadd_vep_haplogrep.txt
-  step: annotate_snv_mt
-  tag: haplogrep
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_1.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr1.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_2.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr2.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_3.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr3.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_4.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr4.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_5.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr5.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_6.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr6.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_7.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr7.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_8.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr8.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_9.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr9.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_10.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr10.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_11.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr11.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_12.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr12.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_13.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr13.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_14.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr14.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_15.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr15.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_16.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr16.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_17.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr17.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_18.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr18.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_19.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr19.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_20.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr20.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_21.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr21.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_22.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chr22.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_X.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chrX.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_Y.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chrY.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_autozyg_chromograph/SAMPLEID_rhocallviz_M.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_rhocallviz_chrM.png
   step: chromograph_rhoviz
   tag: autozyg
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_1.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr1.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_2.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr2.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_3.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr3.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_4.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr4.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_5.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr5.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_6.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr6.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_7.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr7.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_8.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr8.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_9.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr9.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_10.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr10.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_11.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr11.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_12.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr12.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_13.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr13.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_14.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr14.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_15.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr15.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_16.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr16.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_17.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr17.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_18.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr18.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_19.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr19.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_20.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr20.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_21.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr21.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_22.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chr22.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_X.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chrX.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_Y.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chrY.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_regions/SAMPLEID_upd_regions_M.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_regions_chrM.png
   step: chromograph_upd
   tag: regions
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_1.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr1.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_2.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr2.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_3.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr3.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_4.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr4.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_5.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr5.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_6.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr6.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_7.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr7.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_8.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr8.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_9.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr9.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_10.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr10.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_11.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr11.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_12.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr12.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_13.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr13.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_14.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr14.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_15.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr15.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_16.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr16.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_17.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr17.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_18.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr18.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_19.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr19.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_20.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr20.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_21.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr21.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_22.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chr22.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_X.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chrX.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_Y.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chrY.png
   step: chromograph_upd
   tag: sites
 - format: png
   id: SAMPLEID
-  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_chromograph_sites/SAMPLEID_upd_sites_M.png
+  path: PATHTOCASE/annotate_snv/genome/SAMPLEID_upd_sites_chrM.png
   step: chromograph_upd
   tag: sites
 - format: yaml
