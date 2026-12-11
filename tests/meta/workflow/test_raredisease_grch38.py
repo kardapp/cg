@@ -29,7 +29,7 @@ def _build(analysis_api, case_id, mocker, analysis_type, capture_kit=None) -> Ra
 def test_wgs_uses_default_target_bed_and_wgs_svd_files(
     analysis_api: RarediseaseAnalysisAPI, raredisease_case_id: str, mocker
 ):
-    # GIVEN a WGS case with no capture kit in LIMS
+    # GIVEN a WGS case
 
     # WHEN building the parameters
     parameters = _build(analysis_api, raredisease_case_id, mocker, AnalysisType.WGS)
@@ -41,6 +41,38 @@ def test_wgs_uses_default_target_bed_and_wgs_svd_files(
     assert parameters.verifybamid_svd_mu == Path("wgs.mu")
     assert parameters.verifybamid_svd_ud == Path("wgs.UD")
     assert parameters.skip_tools == "germlinecnvcaller"
+
+
+def test_wgs_does_not_ask_lims(
+    analysis_api: RarediseaseAnalysisAPI, raredisease_case_id: str, mocker
+):
+    # GIVEN a WGS case and a LIMS that cannot be reached
+    mocker.patch.object(analysis_api, "get_data_analysis_type", return_value=AnalysisType.WGS)
+    lims = mocker.patch.object(
+        analysis_api, "_get_capture_kit_from_lims", side_effect=ConnectionError
+    )
+
+    # WHEN building the parameters
+    parameters = analysis_api.get_built_workflow_parameters(
+        case_id=raredisease_case_id, dry_run=True
+    )
+
+    # THEN the default target bed is used without asking LIMS
+    lims.assert_not_called()
+    assert parameters.target_bed == Path(REFERENCES, "default_hg38.bed")
+
+
+def test_wes_without_capture_kit_uses_default_target_bed(
+    analysis_api: RarediseaseAnalysisAPI, raredisease_case_id: str, mocker
+):
+    # GIVEN a WES case with no capture kit in LIMS
+
+    # WHEN building the parameters
+    parameters = _build(analysis_api, raredisease_case_id, mocker, AnalysisType.WES)
+
+    # THEN LIMS is asked and the default target bed is used
+    analysis_api._get_capture_kit_from_lims.assert_called_once_with(raredisease_case_id)
+    assert parameters.target_bed == Path(REFERENCES, "default_hg38.bed")
 
 
 def test_parameter_names_match_raredisease_3(

@@ -111,7 +111,7 @@ class RarediseaseAnalysisAPI(NfAnalysisAPI):
         """Return the case-specific parameters for nf-core/raredisease 3.x on GRCh38."""
         self._check_grch38_settings()
         analysis_type: AnalysisType = self.get_data_analysis_type(case_id=case_id)
-        target_bed: Path = self.get_target_bed_path(case_id=case_id)
+        target_bed: Path = self.get_target_bed_path(case_id=case_id, analysis_type=analysis_type)
         verifybamid_files: VerifybamidSvdFiles = self.get_verifybamid_files(analysis_type)
         outdir = self.get_case_path(case_id=case_id)
         sample_id_map: Path = self.get_sample_name_mapping_csv_path(case=case_id)
@@ -144,11 +144,14 @@ class RarediseaseAnalysisAPI(NfAnalysisAPI):
         if missing:
             raise CgDataError(f"cg.yaml raredisease lacks: {', '.join(missing)}")
 
-    def get_target_bed_path(self, case_id: str) -> Path:
+    def get_target_bed_path(self, case_id: str, analysis_type: str) -> Path:
         """Return the target bed for the case's capture kit (hg38) in the references directory.
 
-        Uses default_target_bed when LIMS has no capture kit for the sample, as for WGS.
+        WGS has no capture kit, so it uses default_target_bed without asking LIMS. The same
+        bed is used when LIMS has no capture kit for the sample.
         """
+        if analysis_type == AnalysisType.WGS:
+            return Path(self.references_directory, self.default_target_bed)
         target_bed_shortname: str | None = self._get_capture_kit_from_lims(case_id)
         if not target_bed_shortname:
             return Path(self.references_directory, self.default_target_bed)
