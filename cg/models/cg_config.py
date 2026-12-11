@@ -83,6 +83,8 @@ class SlurmConfig(BaseModel):
     conda_env: str | None = None
     qos: SlurmQos = SlurmQos.LOW
     partition: str | None = None
+    # Nodes to exclude for the Nextflow head job, e.g. "node01,node04" (GMCK branch)
+    exclude: str | None = None
 
 
 class Encryption(BaseModel):
@@ -331,6 +333,9 @@ class RarediseaseConfig(CommonAppConfig):
     default_target_bed: str
     gcnvcaller: dict[str, GCNVCallerFiles]
     launch_directory: str
+    # Environment variables for the Nextflow head job when there is no Seqera Platform
+    # (GMCK branch), for example NXF_VER, NXF_HOME, NXF_PLUGINS_DIR or https_proxy.
+    nextflow_env: dict[str, str] = {}
     params: str
     pipeline_deliverables: str
     platform: str

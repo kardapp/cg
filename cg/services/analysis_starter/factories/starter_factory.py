@@ -5,7 +5,7 @@ from cg.apps.housekeeper.hk import HousekeeperAPI
 from cg.constants import Workflow
 from cg.meta.archive.archive import SpringArchiveAPI
 from cg.meta.compress import CompressAPI
-from cg.models.cg_config import CGConfig, CommonAppConfig
+from cg.models.cg_config import CGConfig, CommonAppConfig, RarediseaseConfig
 from cg.services.analysis_starter.analysis_input_validator.analysis_input_validator import (
     AnalysisInputValidator,
 )
@@ -28,6 +28,7 @@ from cg.services.analysis_starter.submitters.seqera_platform.seqera_platform_cli
 from cg.services.analysis_starter.submitters.seqera_platform.seqera_platform_submitter import (
     SeqeraPlatformSubmitter,
 )
+from cg.services.analysis_starter.submitters.slurm_nextflow.submitter import SlurmNextflowSubmitter
 from cg.services.analysis_starter.submitters.submitter import Submitter
 from cg.services.analysis_starter.submitters.subprocess.submitter import SubprocessSubmitter
 from cg.services.analysis_starter.tracker.implementations.balsamic import BalsamicTracker
@@ -92,6 +93,9 @@ class AnalysisStarterFactory:
 
     def _get_submitter(self, workflow: Workflow) -> Submitter:
         match workflow:
+            # A site without Seqera Platform starts Nextflow with Slurm (GMCK branch)
+            case Workflow.RAREDISEASE if not self.cg_config.seqera_platform:
+                return SlurmNextflowSubmitter(cast(RarediseaseConfig, self.cg_config.raredisease))
             case (
                 Workflow.NALLO
                 | Workflow.RAREDISEASE
