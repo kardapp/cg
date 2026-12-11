@@ -163,6 +163,12 @@ class TrailblazerAPI:
         if response:
             return TrailblazerAnalysis.model_validate(response)
 
+    def _get_latest_analysis_id(self, case_id: str) -> int:
+        """Return the id of the latest analysis, which Trailblazer 21.13 needs for updates."""
+        if latest_analysis := self.get_latest_analysis(case_id=case_id):
+            return latest_analysis.id
+        raise TrailblazerAnalysisNotFound(f"No analysis found in Trailblazer for case {case_id}")
+
     def get_latest_analysis_status(self, case_id: str) -> str | None:
         latest_analysis = self.get_latest_analysis(case_id=case_id)
         if latest_analysis:
@@ -212,7 +218,10 @@ class TrailblazerAPI:
 
     def set_analysis_uploaded(self, case_id: str, uploaded_at: datetime) -> None:
         """Set a uploaded at date for a trailblazer analysis."""
-        request_body = {"case_id": case_id, "uploaded_at": str(uploaded_at)}
+        request_body = {
+            "analysis_id": self._get_latest_analysis_id(case_id),
+            "uploaded_at": str(uploaded_at),
+        }
 
         LOG.debug(f"Setting analysis uploaded at for {request_body}")
         LOG.info(f"{case_id} - uploaded at set to {uploaded_at}")
@@ -222,7 +231,7 @@ class TrailblazerAPI:
 
     def set_analysis_status(self, case_id: str, status: str) -> None:
         """Set an analysis to a given status."""
-        request_body = {"case_id": case_id, "status": status}
+        request_body = {"analysis_id": self._get_latest_analysis_id(case_id), "status": status}
 
         LOG.debug(f"Request body: {request_body}")
         LOG.info(f"Setting analysis status to {status} for case {case_id}")
@@ -232,7 +241,7 @@ class TrailblazerAPI:
 
     def add_comment(self, case_id: str, comment: str):
         """Adding a comment to a trailblazer analysis."""
-        request_body = {"case_id": case_id, "comment": comment}
+        request_body = {"analysis_id": self._get_latest_analysis_id(case_id), "comment": comment}
 
         LOG.debug(f"Request body: {request_body}")
         LOG.info(f"Adding comment: {comment} to case {case_id}")
